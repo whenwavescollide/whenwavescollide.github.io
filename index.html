@@ -15,17 +15,17 @@
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <style>
-    .hero{--portrait-width:100vw;--portrait-top:56px;padding-top:calc(var(--portrait-top) + var(--portrait-width)*.30);background-color:#0a0a0a}
+    .hero{--portrait-width:100vw;--portrait-top:56px;padding-top:calc(var(--portrait-top) + var(--portrait-width)*.23);background-color:#0a0a0a}
     .hero-content{width:min(720px,100%)}
     .hero .video-frame{position:relative;aspect-ratio:16/9}
     .hero .video-frame iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
-    .hero::before{top:var(--portrait-top);background:url('/assets/bio/bio-background-ps1-1485.svg') 50% 0/var(--portrait-width) auto no-repeat;mask-image:linear-gradient(to bottom,#000 0 calc(var(--portrait-width)*.43),transparent calc(var(--portrait-width)*.665));transform:translateY(clamp(0px,var(--hero-parallax,0px),18px))}
+    .hero::before{top:var(--portrait-top);background:url('/assets/bio/bio-background-ps1-1485.svg') 50% calc(var(--portrait-width)*-.05)/var(--portrait-width) auto no-repeat;mask-image:linear-gradient(to bottom,#000 0 calc(var(--portrait-width)*.43),transparent calc(var(--portrait-width)*.665));transform:translateY(clamp(0px,var(--hero-parallax,0px),18px))}
     .hero-shade{background:transparent}
     @media(prefers-reduced-motion:reduce){.hero::before{transform:none}}
-    .hero .eyebrow{margin:0 0 18px;color:#9f111b;font:400 clamp(54px,8vw,94px)/1 Anton,Impact,'Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 2px 10px #000}
-    .hero h1{font:400 clamp(22px,3.5vw,36px)/1.2 Anton,Impact,'Arial Narrow',sans-serif;letter-spacing:.018em;margin:0 0 25px;color:#a8141e;text-shadow:0 3px 14px #000}
+    .hero .eyebrow{margin:0 0 10px;color:#9f111b;font:400 clamp(54px,8vw,94px)/1 Anton,Impact,'Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 2px 10px #000}
+    .hero h1{font:400 clamp(22px,3.5vw,36px)/1.2 Anton,Impact,'Arial Narrow',sans-serif;letter-spacing:.018em;margin:0 0 16px;color:#a8141e;text-shadow:0 3px 14px #000}
     .hero h1 span{color:#b5121d}
-    @media(max-width:620px){.hero{--portrait-width:125vw;padding-bottom:48px}.hero h1{font-size:clamp(20px,5vw,30px);margin-bottom:25px}.hero .eyebrow{font-size:clamp(48px,12vw,72px);letter-spacing:.06em}}
+    @media(max-width:620px){.hero{--portrait-width:125vw;padding-bottom:48px}.hero h1{font-size:clamp(20px,5vw,30px);margin-bottom:16px}.hero .eyebrow{font-size:clamp(48px,12vw,72px);letter-spacing:.06em}}
   </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="When Waves Collide">
