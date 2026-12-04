@@ -4,21 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050505">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="description" content="Second sign. Will you listen?">
-  <title>Will you listen? — When Waves Collide</title>
-  <link rel="preconnect" href="https://player.vimeo.com">
+  <meta name="description" content="When Waves Collide — groupe de rock instrumental parisien depuis 2017.">
+  <title>Red Hill — When Waves Collide</title>
+  <link rel="preconnect" href="https://www.youtube-nocookie.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/second-signal/signal.css?v=red-hill-background-2">
+  <link rel="stylesheet" href="/styles.css?v=anton-1">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    .hero{padding-top:150px}
+    .hero-content{width:min(720px,100%)}
+    .hero::before{background-image:url('/second-signal/assets/background.jpg');background-position:center}
+    .hero-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:-2}
+    @media(prefers-reduced-motion:reduce){.hero-film{display:none}}
+    .hero-shade{background:rgba(0,0,0,.35)}
+    .hero .eyebrow{margin:0 0 18px;color:#9f111b;font:400 clamp(54px,8vw,94px)/1 Anton,Impact,'Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 2px 10px #000}
+    .hero h1{font:400 clamp(22px,3.5vw,36px)/1.2 Anton,Impact,'Arial Narrow',sans-serif;letter-spacing:.018em;margin:0 0 25px;color:#a8141e;text-shadow:0 3px 14px #000}
+    .hero h1 span{color:#b5121d}
+    @media(max-width:620px){.hero{padding:130px 18px 48px}.hero h1{font-size:clamp(20px,5vw,30px);margin-bottom:25px}.hero .eyebrow{font-size:clamp(48px,12vw,72px);letter-spacing:.06em}}
+  </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="When Waves Collide">
-<meta property="og:title" content="Will you listen? — When Waves Collide">
-<meta property="og:description" content="Second sign. Will you listen?">
+<meta property="og:title" content="Red Hill — When Waves Collide">
+<meta property="og:description" content="When Waves Collide — groupe de rock instrumental parisien depuis 2017.">
 <meta property="og:url" content="https://www.whenwavescollide.com/">
 <meta property="og:image" content="https://www.whenwavescollide.com/assets/social/wwc-preview-circle-20261030.png">
 <meta property="og:image:type" content="image/png">
@@ -26,50 +37,44 @@
 <meta property="og:image:height" content="907">
 <meta property="og:image:alt" content="Les quatre membres de When Waves Collide, photo en noir et blanc cadrée en cercle.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Will you listen? — When Waves Collide">
-<meta name="twitter:description" content="Second sign. Will you listen?">
+<meta name="twitter:title" content="Red Hill — When Waves Collide">
+<meta name="twitter:description" content="When Waves Collide — groupe de rock instrumental parisien depuis 2017.">
 <meta name="twitter:image" content="https://www.whenwavescollide.com/assets/social/wwc-preview-circle-20261030.png">
 <meta name="twitter:image:alt" content="Les quatre membres de When Waves Collide, photo en noir et blanc cadrée en cercle.">
 </head>
-<body>
-  <main class="signal-page" id="top">
-    <div class="backdrop" aria-hidden="true">
-      <video class="backdrop-video" autoplay muted loop playsinline poster="/second-signal/assets/background.jpg">
-        <source src="/second-signal/assets/background.mp4" type="video/mp4">
-      </video>
-      <div class="backdrop-fallback"></div>
-    </div>
-    <header class="topbar">
-      <a class="brand" href="/" aria-label="When Waves Collide, accueil"><img class="brand-mark" src="/carnyx/assets/wwc-gold.png" alt=""><span>WHEN WAVES COLLIDE</span></a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav id="site-nav" aria-label="Navigation principale">
-        <a class="active" aria-current="page" href="/">Accueil</a>
-        <a href="/music/">Musique</a>
-        <a href="/live/">Concerts</a>
-        <a href="/videos/">Vidéos</a>
-        <a href="/about/">Bio</a>
-        <a href="/presse/">Presse</a>
-        <a href="/contact/">Contact</a>
-      </nav>
-    </header>
-    <section class="announcement" aria-labelledby="headline">
-      <p class="eyebrow">Second sign</p>
-      <h1 id="headline">WILL YOU<br><span>LISTEN?</span></h1>
-      <div class="teaser-frame" id="teaser-frame">
-        <iframe src="https://player.vimeo.com/video/1251960190?autoplay=1&amp;loop=1&amp;muted=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;controls=1&amp;dnt=1" title="Red Hill — teaser When Waves Collide" loading="eager" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<body id="top">
+  <a class="skip" href="#main">Passer au contenu</a>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="When Waves Collide, accueil"><img class="brand-mark" src="/assets/logos/wwc-gold.png" alt="" width="40" height="40"><span>WHEN WAVES COLLIDE</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" aria-label="Navigation principale"><a class="active" aria-current="page" href="/">Accueil</a>
+<a href="/music/">Musique</a>
+<a href="/live/">Concerts</a>
+<a href="/videos/">Vidéos</a>
+<a href="/about/">Bio</a>
+<a href="/presse/">Presse</a>
+<a href="/contact/">Contact</a></nav>
+  </header>
+
+  <main id="main"><section id="home" class="hero">
+      <video class="hero-film" autoplay muted loop playsinline aria-hidden="true" poster="/second-signal/assets/background.jpg"><source src="/second-signal/assets/background.mp4" type="video/mp4"></video>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow">RED HILL</p>
+        <h1>NEW SINGLE <span>OUT NOW</span></h1>
+        <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/CuaEp9TBs7k?rel=0" title="When Waves Collide - Red Hill [official visualizer]" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div class="socials" aria-label="Réseaux sociaux">
+          <a class="social instagram" href="https://www.instagram.com/whenwavescollide/" aria-label="Instagram"><img src="/assets/logos/instagram.png" alt="" width="31" height="31"></a>
+          <a class="social facebook" href="https://www.facebook.com/WhenWavesCollide/" aria-label="Facebook"><img src="/assets/logos/facebook.png" alt="" width="31" height="31"></a>
+          <a class="social youtube" href="https://www.youtube.com/@WhenWavesCollide" aria-label="YouTube"><img src="/assets/logos/youtube.png" alt="" width="31" height="31"></a>
+          <a class="social tiktok" href="https://www.tiktok.com/@whenwavescollide" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/logos/tiktok.svg" alt="" width="31" height="31"></a>
+          <a class="social bandcamp" href="https://whenwavescollide.bandcamp.com/" aria-label="Bandcamp"><img src="/assets/logos/bandcamp.png" alt="" width="31" height="31"></a>
+        </div>
       </div>
-      <p class="release-name"><span>NOUVEAU SINGLE</span><b class="signal-word" id="signal-word" aria-hidden="true">QVR TLMN</b></p>
-      <div class="countdown" aria-label="Compte à rebours avant le prochain single">
-        <div><strong id="days">00</strong><span>JOURS</span></div>
-        <i></i><div><strong id="hours">00</strong><span>HEURES</span></div>
-        <i></i><div><strong id="minutes">00</strong><span>MINUTES</span></div>
-        <i></i><div><strong id="seconds">00</strong><span>SECONDES</span></div>
-      </div>
-      <a class="hyperfollow-link" href="https://distrokid.com/hyperfollow/whenwavescollide1/red-hill?ref=release" target="_blank" rel="noopener noreferrer">PRÉENREGISTRER LE SINGLE <span aria-hidden="true">↗</span></a>
-      <p class="date-note" id="date-note">04 DÉCEMBRE 2026</p>
     </section>
-    <footer class="site-footer"><a href="/">WHEN WAVES COLLIDE</a><span>Rock instrumental · Paris</span><a href="#top">Retour en haut ↑</a></footer>
-  </main>
-  <script src="/second-signal/signal.js?v=red-hill-1"></script>
+</main>
+  <footer><a href="/">WHEN WAVES COLLIDE</a><span>Rock instrumental · Paris</span><a href="#top">Retour en haut ↑</a></footer>
+  <script src="/script.js?v=parallax-202610-2"></script>
 </body>
 </html>
+
