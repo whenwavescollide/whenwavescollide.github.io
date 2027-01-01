@@ -56,29 +56,39 @@ try{
 let n=+$('period').value,end=new Date(),start=new Date(end);start.setHours(0,0,0,0);start.setDate(start.getDate()-n+1);end.setMinutes(0,0,0);end.setHours(end.getHours()+1);
 let q=new URLSearchParams({start:start.toISOString().replace('.000Z','Z'),end:end.toISOString().replace('.000Z','Z')});
 const local=archive?summarize(archive,start,end):null;
-async function get(path){if(local)return local[path];
+async function get(path,compact=false){if(local)return local[path];
 for(let attempt=0;attempt<5;attempt++){
 await wait(Math.max(0,nextCall-Date.now()));
-let r;try{r=await fetch('https://whenwavescollide.goatcounter.com/api/v0/stats/'+path+'?'+q+'&limit=100',{headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},credentials:'omit',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(20000):undefined})}catch(e){if(attempt<2){await wait(2500*(attempt+1));continue}throw e.name==='TimeoutError'?e:Error('network')}nextCall=Date.now()+1250;
+let r;try{r=await fetch('https://whenwavescollide.goatcounter.com/api/v0/stats/'+path+'?'+q+(compact||path==='total'?'':'&limit=100'),{headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},credentials:'omit',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(20000):undefined})}catch(e){if(attempt<2){await wait(2500*(attempt+1));continue}throw e.name==='TimeoutError'?e:Error('network')}nextCall=Date.now()+1250;
 if(r.status===429 && attempt<4){
 let delay=Math.max(Number(r.headers.get('Retry-After'))||0,2**(attempt+1));
 if(delay>60)throw Error('429');
 for(let i=delay;i>0;i--){$('msg').textContent='Limite temporaire. Nouvel essai automatique dans '+i+' s…';await wait(1000)}
 $('msg').textContent='Reprise du chargement…';continue}
+if(r.status===404&&path==='hits'&&!compact)return get(path,true);
 if(!r.ok)throw Error(String(r.status));let data;try{data=await r.json()}catch{throw Error("json")}let key=path==="hits"?"hits":"stats";if(!data||!(key in data)||!Array.isArray(data[key]??[]))throw Error("json");return data}}
 
-const h=await get('hits');
+let h;
+try{h=await get('hits')}catch(e){
+if(e.message!=='404')throw e;
+stage='Vue globale (après erreur 404 sur le détail)';
+const t=await get('total');
+if(!Number.isFinite(t.total))throw Error('json');
+h={overview:t,hits:[]}
+}
 $('login').hidden=true;$('logout').hidden=$('board').hidden=false;
 stage='Affichage des visites';
 let hits=h.hits||[],pages=hits.filter(x=>!x.event),events=hits.filter(x=>x.event&&/^\/?clic\//.test(x.path)),sum=arr=>arr.reduce((v,x)=>v+x.count,0);
 $('vis').textContent=fmt(sum(pages));$('clicks').textContent=fmt(sum(events));$('pre').textContent=fmt(sum(events.filter(x=>x.path.endsWith('/presave/rebirth'))));
+$('vis').previousElementSibling.textContent=h.overview?'Total avec événements':'Visites¹';
+$('results').querySelector('article > small').hidden=!!h.overview;if(h.overview){$('vis').textContent=fmt(h.overview.total);$('clicks').textContent=$('pre').textContent='—'}
 let days=new Map();for(let i=0;i<n;i++){let d=new Date(start);d.setDate(d.getDate()+i);days.set(d.toLocaleDateString('sv-SE'),0)}
-for(let p of pages)for(let d of p.stats||[]){let k=String(d.day).slice(0,10);if(days.has(k))days.set(k,days.get(k)+Number(d.daily||0))}
-let max=Math.max(1,...days.values()),date=k=>new Date(k+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'});$('bars').replaceChildren();$('detail').textContent='Visites par jour · pic : '+fmt(Math.max(...days.values()));
+for(let p of (h.overview?[h.overview]:pages))for(let d of p.stats||[]){let k=String(d.day).slice(0,10);if(days.has(k))days.set(k,days.get(k)+Number(d.daily||0))}
+let max=Math.max(1,...days.values()),date=k=>new Date(k+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'});$('bars').replaceChildren();$('detail').textContent=(h.overview?'Total avec événements · pic : ':'Visites par jour · pic : ')+fmt(Math.max(...days.values()));
 for(let [k,v] of days){let bar=el('i','');bar.style.height=(100*v/max)+'%';bar.tabIndex=0;bar.title=date(k)+' : '+fmt(v);bar.setAttribute('aria-label',bar.title);bar.onfocus=bar.onpointerenter=bar.onclick=()=>$('detail').textContent=bar.title;$('bars').append(bar)}
 let keys=[...days.keys()];$('dates').replaceChildren(el('span',date(keys[0])),el('span',date(keys.at(-1))));$('lists').replaceChildren();
-rank('Pages consultées',pages.map(x=>[x.path==='/'?'Accueil':x.path,x.count]));rank('Clics par page',events.map(x=>[x.path.replace(/^\/?clic\//,'').split('/').join(' → '),x.count]));
-$('login').hidden=true;$('logout').hidden=$('board').hidden=$('results').hidden=false;$('msg').textContent=h.more?'Résultats partiels : 100 premières pages et actions.':'';
+if(!h.overview){rank('Pages consultées',pages.map(x=>[x.path==='/'?'Accueil':x.path,x.count]));rank('Clics par page',events.map(x=>[x.path.replace(/^\/?clic\//,'').split('/').join(' → '),x.count]));}
+$('login').hidden=true;$('logout').hidden=$('board').hidden=$('results').hidden=false;$('msg').textContent=h.overview?'Détail des pages indisponible (404). Le total inclut les événements.':h.more?'Résultats partiels : 100 premières pages et actions.':'';
 const notes=[$('msg').textContent].filter(Boolean);
 for(const [path,title] of [['toprefs','Provenance'],['locations','Pays']]){
 stage=title;$('msg').textContent=title+' : chargement…';
