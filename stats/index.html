@@ -4,24 +4,62 @@
 header,nav,.line,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{background:#050505;padding:14px 5%;border-bottom:1px solid #333}a{color:inherit;text-underline-offset:4px}header a{display:flex;align-items:center;gap:12px;text-decoration:none;letter-spacing:1px;font-size:13px}main{width:min(1100px,90%);margin:7vh auto}h1,h2,b{font:400 28px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}h1{font-size:clamp(58px,9vw,108px);margin:10px 0 30px}h1 span{color:#d62932}small,label{letter-spacing:.15em;font-size:11px;text-transform:uppercase;font-weight:bold}article,form{padding:clamp(16px,3vw,30px);background:#101010ef;border:1px solid #373535}form{max-width:480px;border-top:3px solid #bf2029}p,summary,footer{color:#c7c3be}input,button,select{font:inherit;color:white;background:#171717;padding:13px;border:1px solid #564e4e}input{width:100%;margin:8px 0 14px}button,select,summary{cursor:pointer}form button{background:#a41420;border:0;width:100%;font-weight:bold;margin-bottom:16px}button:hover{background:#92212a}nav{justify-content:flex-start}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px;margin:16px 0}.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0;gap:8px}b{display:block;font-size:clamp(32px,5vw,62px)}.row{margin-top:20px;overflow-wrap:anywhere}.row span{max-width:78%}meter{width:100%;height:7px;display:block;margin-top:6px;appearance:none;background:#333;border:0}meter::-webkit-meter-bar{background:#333;border:none}meter::-webkit-meter-optimum-value{background:#d32b35}meter::-moz-meter-bar{background:#d32b35}#bars{height:170px;display:flex;gap:2px;align-items:end;border-bottom:1px solid #777;background:repeating-linear-gradient(#ffffff12 0 1px,transparent 1px 25%)}#bars i{background:#c52632;flex:1;min-width:0}#bars i:hover,#bars i:focus{background:#ff6767}footer{margin-top:38px;font-size:13px}#msg{color:#ffb4ad}#detail{min-height:24px} @media(max-width:550px){.metrics small{font-size:10px;letter-spacing:0}header a{font-size:11px}h2{font-size:23px}}
 </style></head><body><header><a href="/"><img src="/assets/logos/wwc-gold.png" width="36" height="36" alt="">WHEN WAVES COLLIDE</a><button hidden id="logout">Déconnexion</button></header><main><small>ESPACE DU GROUPE</small><h1>Audience<span>.</span></h1>
 <form id="login"><h2>Accès privé</h2><p>Consultez les visites, leur provenance et les clics vers les plateformes.</p><label for="key">Clé de lecture GoatCounter</label><input id="key" type="password" required autocomplete="off" placeholder="Votre clé personnelle"><button>Afficher les statistiques</button><details><summary>Où trouver ma clé ?</summary><p>Dans <a href="https://whenwavescollide.goatcounter.com/" target="_blank" rel="noopener">GoatCounter ↗</a>, cliquez sur votre nom, puis API. Créez une clé avec le seul droit de lecture des statistiques. La clé reste en mémoire jusqu’à la déconnexion ou au rechargement de la page.</p></details></form>
-<p id="msg" role="status"></p><section hidden id="board"><nav><select aria-label="Période" id="period"><option value="7">7 derniers jours</option><option value="30">30 derniers jours</option><option value="90">90 derniers jours</option></select><button id="refresh">Actualiser</button></nav><div id="results"><article><div class="metrics"><div><small>Visites¹</small><b id="vis"></b></div><div><small>Clics sortants</small><b id="clicks"></b></div><div><small>Pré-save Rebirth</small><b id="pre"></b></div></div><div id="bars"></div><div class="line" id="dates"></div><p id="detail"></p><small>¹ Comptage par page, hors événements. Une personne peut être comptée sur plusieurs pages.</small></article><div class="grid" id="lists"></div><p>Les clics de pré-enregistrement mesurent les départs vers DistroKid, pas les pré-enregistrements terminés.</p></div></section><footer>Référencement · <a target="_blank" rel="noopener" href="https://search.google.com/search-console?resource_id=sc-domain%3Awhenwavescollide.com">Voir les recherches Google dans Search Console ↗</a></footer></main>
+<details id="fallback"><summary style="padding:18px 0">Ouvrir un export sans connexion API</summary><p>Dans les paramètres de <a href="https://whenwavescollide.goatcounter.com/" target="_blank" rel="noopener">GoatCounter ↗</a>, téléchargez l’export JSON puis choisissez le ZIP ici. Lecture locale uniquement, sans envoi du fichier.</p><input type="file" id="zip" accept=".zip,application/zip"></details><p id="source"></p><p id="msg" role="status"></p><section hidden id="board"><nav><select aria-label="Période" id="period"><option value="7">7 derniers jours</option><option value="30">30 derniers jours</option><option value="90">90 derniers jours</option></select><button id="refresh">Actualiser</button></nav><div id="results"><article><div class="metrics"><div><small>Visites¹</small><b id="vis"></b></div><div><small>Clics sortants</small><b id="clicks"></b></div><div><small>Pré-save Rebirth</small><b id="pre"></b></div></div><div id="bars"></div><div class="line" id="dates"></div><p id="detail"></p><small>¹ Comptage par page, hors événements. Une personne peut être comptée sur plusieurs pages.</small></article><div class="grid" id="lists"></div><p>Les clics de pré-enregistrement mesurent les départs vers DistroKid, pas les pré-enregistrements terminés.</p></div></section><footer>Référencement · <a target="_blank" rel="noopener" href="https://search.google.com/search-console?resource_id=sc-domain%3Awhenwavescollide.com">Voir les recherches Google dans Search Console ↗</a></footer></main>
 <script>
 const $=id=>document.getElementById(id),fmt=n=>Number(n??0).toLocaleString('fr-FR'),el=(tag,s)=>{let n=document.createElement(tag);n.textContent=s;return n};
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 let nextCall=0;
 let token='',busy=false;
 function rank(title,rows){let box=el('article','');box.append(el('h2',title));if(!rows.length)box.append(el('p','Aucune donnée sur cette période.'));for(let [name,num] of rows){let row=el('div','');row.className='row';row.append(el('span',name),el('strong',fmt(num)));let m=el('meter','');m.max=Math.max(1,rows[0][1]);m.value=num;m.setAttribute('aria-label',name);box.append(row,m)}$('lists').append(box)}
+
+let archive=null;
+async function readZip(file){
+ if(file.size>25000000)throw Error();
+ const b=await file.arrayBuffer(),d=new DataView(b),u=i=>d.getUint16(i,true),v=i=>d.getUint32(i,true),decode=a=>new TextDecoder().decode(a);
+ let end=b.byteLength-22;while(end>=0&&v(end)!==0x06054b50)end--;
+ if(end<0)throw Error();
+ let off=v(end+16),data=new Map(),budget=48000000;
+ for(let i=0;i<u(end+10);i++){
+ if(v(off)!==0x02014b50)throw Error();
+ const n=u(off+28),name=decode(b.slice(off+46,off+46+n)).split('/').pop(),p=v(off+42),start=p+30+u(p+26)+u(p+28),size=v(off+20),method=u(off+10);
+ off+=46+n+u(off+30)+u(off+32);
+ if(!['paths.jsonl','refs.jsonl','hit_stats.jsonl','location_stats.jsonl','info.json'].includes(name))continue;
+ let stream=new Blob([b.slice(start,start+size)]).stream();
+ if(method===8)stream=stream.pipeThrough(new DecompressionStream('deflate-raw'));else if(method!==0)throw Error();
+ const reader=stream.getReader(),chunks=[];
+ for(;;){let x=await reader.read();if(x.done)break;if((budget-=x.value.length)<0){await reader.cancel();throw Error()}chunks.push(x.value)}
+ const raw=await new Blob(chunks).text();data.set(name,name==='info.json'?JSON.parse(raw):raw.split(/\r?\n/).filter(Boolean).map(line=>JSON.parse(line)));
+ }
+ if(!data.has('hit_stats.jsonl')||!data.has('paths.jsonl')||!String(data.get('info.json')?.export_version).startsWith('1.'))throw Error();
+ return data;
+}
+function summarize(data,start,end){
+ const paths=new Map(data.get('paths.jsonl').map(p=>[p.id,p])),refs=new Map((data.get('refs.jsonl')||[]).map(r=>[r.id,r.ref])),hits=new Map(),sources=new Map(),countries=new Map();
+ const add=(m,k,n)=>m.set(k,(m.get(k)||0)+n),sort=(a,b)=>b.count-a.count,rows=m=>({stats:Array.from(m,([name,count])=>({name,count})).sort(sort)});
+ for(const x of data.get('hit_stats.jsonl')){
+ const date=new Date(x.hour),p=paths.get(x.path_id);if(!p||date<start||date>=end)continue;
+ if(!hits.has(p.id))hits.set(p.id,{path:p.path,event:p.event,count:0,stats:[]});
+ let h=hits.get(p.id);h.count+=x.count;h.stats.push({day:date.toLocaleDateString('sv-SE'),daily:x.count});if(!p.event)add(sources,refs.get(x.ref_id)||'Accès direct',x.count)
+ }
+ const from=start.toLocaleDateString('sv-SE'),to=new Date(end-1).toLocaleDateString('sv-SE');
+ for(const x of data.get('location_stats.jsonl')||[])if(x.day>=from&&x.day<=to&&!paths.get(x.path_id)?.event)add(countries,(x.location||'Inconnu').split('-')[0],x.count);
+ return {hits:{hits:[...hits.values()].sort(sort)},toprefs:rows(sources),locations:rows(countries)}
+}
+$('zip').onchange=async e=>{if(busy||!e.target.files.length)return;
+try{const data=await readZip(e.target.files[0]);archive=data;token='';$('key').value='';$('source').textContent='Export local · '+String(data.get('info.json').created_at||'').slice(0,10);$('refresh').hidden=true;await loadStats()}catch{$('msg').textContent='Export illisible. Choisissez le ZIP de l’export JSON GoatCounter (25 Mo maximum).'}finally{e.target.value=''}};
+
 async function loadStats(){
-if(busy)return;busy=true;$('login').querySelector('button').disabled=true;$('period').disabled=$('refresh').disabled=true;$('msg').textContent='Chargement…';$('results').hidden=true;
+if(busy)return;busy=true;$('zip').disabled=true;$('login').querySelector('button').disabled=true;$('period').disabled=$('refresh').disabled=true;$('msg').textContent='Chargement…';$('results').hidden=true;
 let stage='Visites';
-function reason(e){return /^\d{3}$/.test(e.message)?'GoatCounter · HTTP '+e.message:e.message==='json'?'Réponse inattendue de GoatCounter':e.message==='network'?'Aucune réponse accessible depuis ce navigateur':e.name==='TimeoutError'?'Délai dépassé':'Erreur de traitement ('+e.name+')'}
+function reason(e){return /^\d{3}$/.test(e.message)?'GoatCounter · HTTP '+e.message:e.message==='json'?'Réponse inattendue de GoatCounter':e.message==='network'?'Connexion directe à GoatCounter indisponible. Essayez Safari sur un autre réseau ou utilisez l’export ZIP ci-dessus':e.name==='TimeoutError'?'Délai dépassé':'Erreur de traitement ('+e.name+')'}
 try{
 let n=+$('period').value,end=new Date(),start=new Date(end);start.setHours(0,0,0,0);start.setDate(start.getDate()-n+1);end.setMinutes(0,0,0);end.setHours(end.getHours()+1);
 let q=new URLSearchParams({start:start.toISOString().replace('.000Z','Z'),end:end.toISOString().replace('.000Z','Z')});
-async function get(path){
+const local=archive?summarize(archive,start,end):null;
+async function get(path){if(local)return local[path];
 for(let attempt=0;attempt<5;attempt++){
 await wait(Math.max(0,nextCall-Date.now()));
-let r;try{r=await fetch('https://whenwavescollide.goatcounter.com/api/v0/stats/'+path+'?'+q+'&limit=100',{headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(18000)})}catch(e){if(attempt<2){await wait(2500*(attempt+1));continue}throw e.name==='TimeoutError'?e:Error('network')}nextCall=Date.now()+1250;
+let r;try{r=await fetch('https://whenwavescollide.goatcounter.com/api/v0/stats/'+path+'?'+q+'&limit=100',{headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},credentials:'omit',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(20000):undefined})}catch(e){if(attempt<2){await wait(2500*(attempt+1));continue}throw e.name==='TimeoutError'?e:Error('network')}nextCall=Date.now()+1250;
 if(r.status===429 && attempt<4){
 let delay=Math.max(Number(r.headers.get('Retry-After'))||0,2**(attempt+1));
 if(delay>60)throw Error('429');
@@ -48,6 +86,6 @@ try{let data=await get(path);rank(title,(data.stats||[]).map(x=>[x.name||(path==
 catch(e){notes.push(title+' : '+reason(e)+'.')}}
 $('msg').textContent=notes.join(' ');
 }catch(e){$('msg').textContent=['401','403'].includes(e.message)?'Clé refusée. Vérifiez le droit de lecture des statistiques.':e.message==='429'?'Trop de requêtes. Réessayez dans quelques secondes.':stage+' : '+reason(e)+'. Utilisez Actualiser pour réessayer.';if(['401','403'].includes(e.message)){token='';$('login').hidden=false;$('logout').hidden=$('board').hidden=true}else if(token){$('login').hidden=true;$('logout').hidden=$('board').hidden=false}else if(!$('login').hidden)token=''}
-finally{busy=false;$('login').querySelector('button').disabled=false;$('period').disabled=$('refresh').disabled=false}}
-$('login').onsubmit=e=>{e.preventDefault();if(busy)return;token=$('key').value.trim().replace(/^Bearer\s+/i,'');$('key').value='';loadStats()};$('period').onchange=$('refresh').onclick=loadStats;$('logout').onclick=()=>location.reload();
+finally{busy=false;$('zip').disabled=false;$('login').querySelector('button').disabled=false;$('period').disabled=$('refresh').disabled=false}}
+$('login').onsubmit=e=>{e.preventDefault();if(busy)return;token=$('key').value.trim().replace(/^Bearer\s+/i,'').replace(/\s/g,'');$('key').value='';loadStats()};$('period').onchange=$('refresh').onclick=loadStats;$('logout').onclick=()=>location.reload();
 </script></body></html>
